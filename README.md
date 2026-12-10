@@ -32,6 +32,14 @@ stops at the first and last Space (no rubber-band bounce).
 
 ## Install
 
+### Homebrew (recommended)
+
+```sh
+brew install --cask sebaablamey/tap/fastswap
+```
+
+### From source
+
 ```sh
 ./scripts/build.sh                 # builds build/FastSwap.app (ad-hoc signed)
 cp -R build/FastSwap.app /Applications/
