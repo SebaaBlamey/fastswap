@@ -15,6 +15,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/FastSwap"
 cp Support/Info.plist "$APP/Contents/Info.plist"
 cp Support/FastSwap.icns "$APP/Contents/Resources/FastSwap.icns"
-codesign --force --sign "FastSwap Dev" "$APP"
+if security find-identity -v -p codesigning | grep -q "FastSwap Dev"; then
+  codesign --force --sign "FastSwap Dev" "$APP"
+else
+  codesign --force --sign - "$APP"
+fi
 
 echo "$APP"
